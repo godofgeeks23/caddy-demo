@@ -1,0 +1,12 @@
+localhost {
+    reverse_proxy host.docker.internal:3000 host.docker.internal:3001 {
+        # Active Health Check
+        health_uri /health     
+        health_interval 5s
+        health_timeout 2s
+        
+        # Passive Health Check - marks the server as down if a real request fails
+        fail_duration 10s
+        max_fails 1
+    }
+}
